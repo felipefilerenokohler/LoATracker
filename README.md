@@ -18,3 +18,5 @@ Também é possível compilar localmente com JDK 17 e Gradle:
 `gradle assembleDebug`
 
 O APK fica em `app/build/outputs/apk/debug/app-debug.apk`.
+
+Build workflow configured for Android debug APK.\n
