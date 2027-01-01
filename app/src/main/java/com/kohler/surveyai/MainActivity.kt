@@ -124,9 +124,12 @@ class MainActivity : Activity() {
 
     private fun handleIncomingImage(i: Intent?) {
         if (i?.action == Intent.ACTION_SEND) {
-            val uri = if (android.os.Build.VERSION.SDK_INT >= 33)
+            @Suppress("DEPRECATION")
+            val uri: Uri? = if (android.os.Build.VERSION.SDK_INT >= 33) {
                 i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-            else @Suppress("DEPRECATION") (i.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri)
+            } else {
+                i.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
+            }
             if (uri != null) recognize(uri)
         }
     }
